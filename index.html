@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarjeta de Cumpleaños Animada</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    background: linear-gradient(180deg, #ffe4f2, #fff0f5);
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .container {
+    position: relative;
+    width: 350px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .sobre {
+    width: 320px;
+    height: 200px;
+    background: #ff9aa2;
+    position: relative;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    cursor: pointer;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    font-size: 1.1em;
+    text-align: center;
+  }
+
+  .sobre .de {
+    margin-bottom: auto;
+  }
+
+  .sobre .para {
+    margin-top: auto;
+  }
+
+  .tapa-sobre {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: #ffb6b9;
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+    transition: transform 1s ease;
+    transform-origin: bottom;
+  }
+
+  .tarjeta {
+    position: absolute;
+    bottom: 100px;
+    width: 300px;
+    height: 380px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    text-align: center;
+    transform: translateY(150%);
+    opacity: 0;
+    transition: all 1.2s ease;
+    z-index: 1;
+  }
+
+  .tarjeta img {
+    width: 80%;
+    height: 160px;
+    margin-top: 15px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  .mensaje {
+    padding: 15px;
+    font-size: 1.1em;
+    color: #444;
+  }
+
+  .confeti {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .corazon {
+    font-size: 24px;
+    color: #ff3b3f;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .corazon:hover {
+    transform: scale(1.3);
+  }
+
+  .sobre.abierto .tapa-sobre {
+    transform: rotateX(180deg);
+  }
+
+  .sobre.abierto + .tarjeta {
+    transform: translateY(-50%);
+    opacity: 1;
+    z-index: 3;
+  }
+
+  @keyframes caerConfeti {
+    0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+
+  .papelito {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: hsl(calc(360 * var(--i)), 80%, 60%);
+    top: -10px;
+    left: calc(100% * var(--i));
+    animation: caerConfeti 3s linear infinite;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="sobre" id="sobre">
+      <div class="tapa-sobre"></div>
+      <div class="de">De: María Eugenia 💌</div>
+      <div class="para">Para: Viky 🎀</div>
+    </div>
+    <div class="tarjeta" id="tarjeta">
+      <img src="imagenes/foto de cumpleaños.jpeg" alt="Foto de cumpleaños">
+      <div class="mensaje" contenteditable="true">🌷✨ ¡Feliz cumpleaños! ✨🌷
+Que el Señor siga derramando sobre ti abundantes bendiciones, que llene tu vida de amor, paz y sabiduría.
+Eres una mujer virtuosa, un reflejo del amor y la gracia de Dios.<br></div>
+      <div class="corazon">❤️</div>
+    </div>
+    <div class="confeti" id="confeti"></div>
+  </div>
+
+<script>
+const sobre = document.getElementById('sobre');
+const confeti = document.getElementById('confeti');
+
+sobre.addEventListener('click', () => {
+  sobre.classList.toggle('abierto');
+  crearConfeti();
+});
+
+function crearConfeti() {
+  confeti.innerHTML = '';
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.classList.add('papelito');
+    p.style.setProperty('--i', Math.random());
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (2 + Math.random() * 3) + 's';
+    confeti.appendChild(p);
+  }
+}
+</script>
+</body>
+</html>
